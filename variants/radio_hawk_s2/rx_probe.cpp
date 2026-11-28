@@ -10,10 +10,10 @@ void setup() {
   delay(1000);
 
   pinMode(TR_SWITCH_PIN, OUTPUT);
-  digitalWrite(TR_SWITCH_PIN, HIGH);
+  digitalWrite(TR_SWITCH_PIN, LOW);
 
   radioSPI.begin(P_LORA_SCLK, P_LORA_MISO, P_LORA_MOSI, P_LORA_NSS);
-  int state = radio.begin(LORA_FREQ, LORA_BW, LORA_SF, LORA_CR, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, LORA_TX_POWER, 16, 1.8, false);
+  int state = radio.begin(LORA_FREQ, LORA_BW, LORA_SF, LORA_CR, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, LORA_TX_POWER, 16, 3.3, false);
   Serial.printf("RX_PROBE init=%d\n", state);
   if (state == RADIOLIB_ERR_NONE) {
     radio.setRxBoostedGainMode(true);
