@@ -8,6 +8,10 @@
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
 
+#ifdef DISPLAY_CLASS
+  #include <helpers/ui/SSD1306Display.h>
+#endif
+
 class RadioHawkBoard : public ESP32Board {
 public:
   void onBeforeTransmit() override {
@@ -25,6 +29,10 @@ extern RadioHawkBoard board;
 extern WRAPPER_CLASS radio_driver;
 extern AutoDiscoverRTCClock rtc_clock;
 extern SensorManager sensors;
+
+#ifdef DISPLAY_CLASS
+extern DISPLAY_CLASS display;
+#endif
 
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
